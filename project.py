@@ -69,7 +69,7 @@ def main():
         player=temp_players[p]
         doubles=0
         if player in players:
-            print(f"{player["name"]}'s turn:")
+            print(f"{player['name']}'s turn:")
         else:
             if p==3:
                 p=0
@@ -82,7 +82,7 @@ def main():
             if len(players)==1:
                 check_exit()
 
-            if player["lock"]==True:
+            if player['lock']==True:
                 throw=jail_state(player)
                 if throw==0:
                     if p==3:
@@ -118,7 +118,7 @@ def main():
                             break
                     check=False
                     for other in players:
-                        if other["name"]==name and other["name"]!=player["name"]:
+                        if other['name']==name and other['name']!=player['name']:
                             check=True
                             trade(player,other)
                     if check==False:
@@ -136,19 +136,19 @@ def main():
                     continue
                 else:
                     rolls=roll()
-                    print(player["name"],"rolled",rolls[0],"and",rolls[1])
+                    print(player['name'],"rolled",rolls[0],"and",rolls[1])
                     throw=rolls[0]+rolls[1]
 
-                    if rolls[0]==rolls[1] and player["lock"]==False:
+                    if rolls[0]==rolls[1] and player['lock']==False:
                          #checks for doubles rolled
                         doubles+=1
                         if doubles==3:
                             print("You rolled doubles thrice")
-                            print(f"Go to Jail,{player["name"]}")
-                            player["lock"]=True
-                            player["sn"]=10
-                            player["x"]=151.5
-                            player["y"]=36
+                            print(f"Go to Jail,{player['name']}")
+                            player['lock']=True
+                            player['sn']=10
+                            player['x']=151.5
+                            player['y']=36
                             if p==len(players)-1:
                                 p=0 #end of list, hence moved to start of list
                             else:
@@ -161,22 +161,22 @@ def main():
                     #checks serial number
                     for street in streets:
 
-                        if pos==street["sn"]:
+                        if pos==street['sn']:
                             handle_street(player,pos)
                             check=True
 
                     for railroad in railroads:
-                        if pos==railroad["sn"]:
+                        if pos==railroad['sn']:
                             handle_railroad(player,pos)
                             check=True
 
                     for utility in utilities:
-                        if pos==utility["sn"]:
+                        if pos==utility['sn']:
                             handle_utility(player,pos,throw)
                             check=True
 
                     for tax in taxes:
-                        if pos==tax["sn"]:
+                        if pos==tax['sn']:
                             handle_tax(player,pos)
                             check=True
 
@@ -192,7 +192,7 @@ def main():
                     if check==False:
                         handle_others(player,pos)
 
-                    if double_check and not player["lock"] and player in players:
+                    if double_check and not player['lock'] and player in players:
                         print("You rolled doubles")
                         set_pdf()
                         continue
@@ -211,15 +211,15 @@ def main():
 
 def move(player,d):
 
-    player["sn"]+=d
-    if player["sn"]>39:
+    player['sn']+=d
+    if player['sn']>39:
         print("You have crossed GO. You collect 200.")
-        player["money"]+=200
-        player["sn"]-=40
+        player['money']+=200
+        player['sn']-=40
 
-    player["x"]=coords[player["sn"]][0]
-    player["y"]=coords[player["sn"]][1]
-    return player["sn"]
+    player['x']=coords[player['sn']][0]
+    player['y']=coords[player['sn']][1]
+    return player['sn']
 
 def roll():
     rollist=[]
@@ -240,46 +240,46 @@ def mortgage(player):
             check_exit()
         else:
             check=False
-            if len(player["streets"])!=0:
-                for street in player["streets"]:
-                    if sn==street["sn"]:
+            if len(player['streets'])!=0:
+                for street in player['streets']:
+                    if sn==street['sn']:
                         set=[]
                         ch=False
-                        for s in player["streets"]:
-                            if s["set"]==street["set"]:
+                        for s in player['streets']:
+                            if s['set']==street['set']:
                                 set.append(s)
                         for s in set:
-                            if s["house"]>0 or s["hotel"]>0:
+                            if s['house']>0 or s['hotel']>0:
                                 ch=True
                         if ch:
                             print("Sell buildings on this color set before mortgaging")
                             break
-                        if street["m"]==True:
+                        if street['m']==True:
                             print("Property already mortgaged")
                             break
                         check=True
-                        player["money"]+=(street["price"]/2)
-                        street["m"]=True
+                        player['money']+=(street['price']/2)
+                        street['m']=True
                         break
-            if check==False and len(player["railroads"])!=0:
-                for railroad in player["railroads"]:
-                    if sn==railroad["sn"]:
-                        if railroad["m"]==True:
+            if check==False and len(player['railroads'])!=0:
+                for railroad in player['railroads']:
+                    if sn==railroad['sn']:
+                        if railroad['m']==True:
                             print("Property already mortgaged")
                             break
                         check=True
-                        player["money"]+=(railroad["price"]/2)
-                        railroad["m"]=True
+                        player['money']+=(railroad['price']/2)
+                        railroad['m']=True
                         break
-            if check==False and len(player["utilities"])!=0:
-                for utility in player["utilities"]:
-                    if sn==utility["sn"]:
-                        if utility["m"]==True:
+            if check==False and len(player['utilities'])!=0:
+                for utility in player['utilities']:
+                    if sn==utility['sn']:
+                        if utility['m']==True:
                             print("Property already mortgaged")
                             break
                         check=True
-                        player["money"]+=(utility["price"]/2)
-                        utility["m"]=True
+                        player['money']+=(utility['price']/2)
+                        utility['m']=True
                         break
             if check==False:
                 print("Invalid input")
@@ -294,26 +294,26 @@ def unmortgage(player):
         sn=int(input("Enter serial number of property"))
         check=False
         property={}
-        for street in player["streets"]:
-            if street["sn"]==sn:
+        for street in player['streets']:
+            if street['sn']==sn:
                 check=True
                 property=street
                 break
-        for railroad in player["railroads"]:
-            if railroad["sn"]==sn:
+        for railroad in player['railroads']:
+            if railroad['sn']==sn:
                 check=True
                 property=railroad
                 break
-        for utility in player["utilities"]:
-            if utility["sn"]==sn:
+        for utility in player['utilities']:
+            if utility['sn']==sn:
                 check=True
                 property=utility
                 break
         if check==False:
             raise ValueError
-        if property["m"]==False:
+        if property['m']==False:
             raise ValueError
-        if player["money"]<=(property["price"]/2)*1.1:
+        if player['money']<=(property['price']/2)*1.1:
             raise ValueError
 
     except ValueError:
@@ -321,16 +321,16 @@ def unmortgage(player):
     except (KeyboardInterrupt,EOFError):
         check_exit()
     else:
-        player["money"]-=int((property["price"]/2)*1.1)
-        property["m"]=False
-        print(property["name"],"is unmortgaged.")
+        player['money']-=int((property['price']/2)*1.1)
+        property['m']=False
+        print(property['name'],"is unmortgaged.")
 
 
 
 def unmortgage_new(player,property):
     while True:
 
-        print(player["name"],"-for",property["name"],":")
+        print(player['name'],"-for",property['name'],":")
         while True:
             try:
                 choice=input("k- keep mortgage (pay 10 percent of mortgage fee), r-repay mortgage (pay 110 percent of mortgage fee)")
@@ -340,19 +340,19 @@ def unmortgage_new(player,property):
                 break
         if choice=="r":
             try:
-                if player["money"]<=(property["price"]/2)*1.1:
+                if player['money']<=(property['price']/2)*1.1:
                     raise ValueError
             except ValueError:
                 print("You don't have enough funds to repay the mortgage, please keep the mortgage")
                 pass
             else:
-                print(property["name"],"is fully unmortgaged")
-                property["m"]=False
-                player["money"]-=int(property["price"]/2)*1.1
+                print(property['name'],"is fully unmortgaged")
+                property['m']=False
+                player['money']-=int(property['price']/2)*1.1
                 break
         else:
-            print(property["name"],"is kept mortgaged")
-            player["money"]-=int(property["price"]/2)*0.1
+            print(property['name'],"is kept mortgaged")
+            player['money']-=int(property['price']/2)*0.1
             break
 
 
@@ -365,101 +365,101 @@ def trade(player,other):
     if (offer1[2]!=0 and offer2[2]!=0) and (offer1[2]!=offer2[2]):
         print("Invalid trade: can't loan money")
         check=False
-        player["money"]+=offer1[2]
-        other["money"]+=offer2[2]
-        player["getout"]+=offer1[1]
-        other["getout"]+=offer2[1]
+        player['money']+=offer1[2]
+        other['money']+=offer2[2]
+        player['getout']+=offer1[1]
+        other['getout']+=offer2[1]
         for i in offer1[0]:
             for street in streets:
-                if i==street["sn"]:
-                    player["streets"].append(street)
-                    if street["m"]==True:
+                if i==street['sn']:
+                    player['streets'].append(street)
+                    if street['m']==True:
                         unmortgage_new(player,street)
             for railroad in railroads:
-                if i==railroad["sn"]:
-                    player["railroad"].append(railroad)
-                    if railroad["m"]==True:
+                if i==railroad['sn']:
+                    player['railroad'].append(railroad)
+                    if railroad['m']==True:
                         unmortgage_new(player,railroad)
             for utility in utilities:
-                if i==utility["sn"]:
-                    player["utilities"].append(utility)
-                    if utility["m"]==True:
+                if i==utility['sn']:
+                    player['utilities'].append(utility)
+                    if utility['m']==True:
                         unmortgage_new(player,utility)
         for i in offer2[0]:
             for street in streets:
-                if i==street["sn"]:
-                    other["streets"].append(street)
-                    if street["m"]==True:
+                if i==street['sn']:
+                    other['streets'].append(street)
+                    if street['m']==True:
                         unmortgage_new(other,street)
             for railroad in railroads:
-                if i==railroad["sn"]:
-                    other["railroad"].append(railroad)
-                    if railroad["m"]==True:
+                if i==railroad['sn']:
+                    other['railroad'].append(railroad)
+                    if railroad['m']==True:
                         unmortgage_new(other,railroad)
             for utility in utilities:
-                if i==utility["sn"]:
-                    other["utilities"].append(utility)
-                    if utility["m"]==True:
+                if i==utility['sn']:
+                    other['utilities'].append(utility)
+                    if utility['m']==True:
                         unmortgage_new(other,utility)
     if check==True:
-        player["money"]+=offer2[2]
-        other["money"]+=offer1[2]
-        player["getout"]+=offer2[1]
-        other["getout"]+=offer1[1]
+        player['money']+=offer2[2]
+        other['money']+=offer1[2]
+        player['getout']+=offer2[1]
+        other['getout']+=offer1[1]
         for i in offer1[0]:
             for street in streets:
-                if i==street["sn"]:
-                    street["o"]=other["name"]
-                    other["streets"].append(street)
+                if i==street['sn']:
+                    street['o']=other['name']
+                    other['streets'].append(street)
             for railroad in railroads:
-                if i==railroad["sn"]:
-                    railroad["o"]=other["name"]
-                    other["railroads"].append(railroad)
+                if i==railroad['sn']:
+                    railroad['o']=other['name']
+                    other['railroads'].append(railroad)
             for utility in utilities:
-                if i==utility["sn"]:
-                    utility["o"]=other["name"]
-                    other["utilities"].append(utility)
+                if i==utility['sn']:
+                    utility['o']=other['name']
+                    other['utilities'].append(utility)
         for i in offer2[0]:
             for street in streets:
-                if i==street["sn"]:
-                    street["o"]=player["name"]
-                    player["streets"].append(street)
+                if i==street['sn']:
+                    street['o']=player['name']
+                    player['streets'].append(street)
             for railroad in railroads:
-                if i==railroad["sn"]:
-                    railroad["o"]=player["name"]
-                    player["railroad"].append(railroad)
+                if i==railroad['sn']:
+                    railroad['o']=player['name']
+                    player['railroad'].append(railroad)
             for utility in utilities:
-                if i==utility["sn"]:
-                    utility["o"]=player["name"]
-                    player["utilities"].append(utility)
+                if i==utility['sn']:
+                    utility['o']=player['name']
+                    player['utilities'].append(utility)
 
 
 def offers(player):
     offer=[]
     prop=[]
-    print(player["name"],":")
+    print(player['name'],":")
     while True:
         view(player)
         try:
             index=int(input("Enter serial number of property for trade, Enter 'stop' or an alphabet to stop: "))
             check=False
-            for street in player["streets"]:
-                if street["sn"]==index:
-                    if street["house"]==0 and street["hotel"]==0:
+            for street in player['streets']:
+                if street['sn']==index:
+                    if street['house']==0 and street['hotel']==0:
                         check=True
-                        player["streets"].remove(street)
+                        player['streets'].remove(street)
                     else:
                         print("Sell buildings before trading")
 
-            for railroad in player["railroads"]:
-                if railroad["sn"]==index:
+            for railroad in player['railroads']:
+                if railroad['sn']==index:
                     check=True
-                    player["railroads"].remove(railroad)
+                    player['railroads'].remove(railroad)
 
-            for utility in player["utilities"]:
-                if utility["sn"]==index:
+            for utility in player['utilities']:
+                if utility['sn']==index:
                     check=True
-                    player["utilities"].remove(utility)
+                    player['utilities'].remove(utility)
 
             if not check:
                 print("Invalid index")
@@ -472,11 +472,11 @@ def offers(player):
         else:
             prop.append(index)
     offer.append(prop)
-    if player["getout"]>0:
+    if player['getout']>0:
         while True:
             try:
                 getout=int(input("Enter number of Get out of Jail Free cards for trade:"))
-                if getout>player["getout"]:
+                if getout>player['getout']:
                     print("Not enough Get out of Jail Free Cards")
                     continue
             except ValueError:
@@ -486,14 +486,14 @@ def offers(player):
                 check_exit()
             else:
                 offer.append(getout)
-                player["getout"]-=getout
+                player['getout']-=getout
                 break
     else:
         offer.append(0)
     while True:
         try:
             amt=int(input("Enter amount to trade:"))
-            if amt>player["money"]:
+            if amt>player['money']:
                 print("You don't have",amt,"money")
                 continue
         except ValueError:
@@ -503,7 +503,7 @@ def offers(player):
             check_exit()
         else:
             offer.append(amt)
-            player["money"]-=amt
+            player['money']-=amt
             break
     return offer
 
@@ -518,23 +518,23 @@ def build(player):
         sn=int(input("Enter serial number of property you want to build house/hotel:"))
         check=False
         set=""
-        for property in player["streets"]:
-            if property["sn"]==sn:
-                if property["m"]:
+        for property in player['streets']:
+            if property['sn']==sn:
+                if property['m']:
                     print("The property is mortgaged, cannot build on it.")
                     raise ValueError
                 check=True
-                set=property["set"]
+                set=property['set']
                 break
         if check==False:
             print("You don't own this property.")
             raise ValueError
         color_set=[]
-        for property in player["streets"]:
-            if property["set"]==set:
+        for property in player['streets']:
+            if property['set']==set:
                 color_set.append(property)
         for property in color_set:
-            if property["set"]=="brown" or property["set"]=="blue":
+            if property['set']=="brown" or property['set']=="blue":
                 if len(color_set)!=2:
                     print("You don't own a color set to build.")
                     raise ValueError
@@ -544,37 +544,37 @@ def build(player):
                     raise ValueError
         houselist=[]
         for property in color_set:
-            if property["sn"]!=sn:
-                if property["hotel"]==1:
+            if property['sn']!=sn:
+                if property['hotel']==1:
                     houselist.append(5)
                 else:
-                    houselist.append(property["house"])
+                    houselist.append(property['house'])
 
 
         for property in color_set:
-            if property["sn"]==sn:
+            if property['sn']==sn:
 
-                if property["set"]=="brown" or property["set"]=="blue":
+                if property['set']=="brown" or property['set']=="blue":
 
-                    if property["house"]>houselist[0]:
+                    if property['house']>houselist[0]:
                         print("Cannot build unevenly.")
                         raise ValueError
                 else:
-                    if property["house"]>houselist[0] or property["house"]>houselist[1]:
+                    if property['house']>houselist[0] or property['house']>houselist[1]:
                         print("Cannot build unevenly")
                         raise ValueError
-                if player["money"]<=property["hprice"]:
+                if player['money']<=property['hprice']:
                     print("You don't have enough money to build.")
                     raise ValueError
-                if property["hotel"]==1:
+                if property['hotel']==1:
                     print("Cannot build further.")
                     raise ValueError
 
-                if property["house"]==4 and property["hotel"]==0 and hotels==0 :
+                if property['house']==4 and property['hotel']==0 and hotels==0 :
                     print("Not enough hotels available.")
                     raise ValueError
 
-                if property["house"]<4 and houses==0:
+                if property['house']<4 and houses==0:
                     print("Not enough houses available.")
                     raise ValueError
                 break
@@ -587,18 +587,18 @@ def build(player):
 
     else:
         for property in color_set:
-            if property["sn"]==sn:
-                if property["house"]==4:
-                    property["house"]=0
-                    property["hotel"]+=1
+            if property['sn']==sn:
+                if property['house']==4:
+                    property['house']=0
+                    property['hotel']+=1
                     houses+=4
                     hotels-=1
-                    print(player["name"],"bought a hotel on",property["name"],"for",property["hprice"])
+                    print(player['name'],"bought a hotel on",property['name'],"for",property['hprice'])
                 else:
-                    property["house"]+=1
+                    property['house']+=1
                     houses-=1
-                    print(player["name"],"bought a house on",property["name"],"for",property["hprice"])
-                player["money"]-=property["hprice"]
+                    print(player['name'],"bought a house on",property['name'],"for",property['hprice'])
+                player['money']-=property['hprice']
                 break
 
 
@@ -613,39 +613,39 @@ def sell(player):
         set=""
         color_set=[]
         check=False
-        for street in player["streets"] :
-            if street["sn"]==sn:
+        for street in player['streets'] :
+            if street['sn']==sn:
                check=True
-               if street["house"]==0 and street["hotel"]==0:
+               if street['house']==0 and street['hotel']==0:
                    print("No more buildings on this property to sell")
                    raise ValueError
-               set=street["set"]
+               set=street['set']
                break
         if check==False:
             print("You don't own this property.")
             raise ValueError
-        for street in player["streets"]:
-            if street["set"]==set and street["sn"]!=sn:
+        for street in player['streets']:
+            if street['set']==set and street['sn']!=sn:
                 color_set.append(street)
         houselist=[]
         for street in color_set:
-            if street["sn"]!=sn:
-                if street["hotel"]==0:
-                    houselist.append(street["house"])
+            if street['sn']!=sn:
+                if street['hotel']==0:
+                    houselist.append(street['house'])
                 else:
                     houselist.append(5)
-        for street in player["streets"]:
-            if street["sn"]==sn:
-                if street["set"] not in ("brown","blue"):
-                    if (street["house"]<color_set[0]["house"] or street["house"]<color_set[1]["house"]) and street["hotel"]==0:
+        for street in player['streets']:
+            if street['sn']==sn:
+                if street['set'] not in ("brown","blue"):
+                    if (street['house']<color_set[0]['house'] or street['house']<color_set[1]['house']) and street['hotel']==0:
                         print("Cannot sell unevenly.")
                         raise ValueError
                 else:
-                    if street["house"]<color_set[0]["house"]  and street["hotel"]==0:
+                    if street['house']<color_set[0]['house']  and street['hotel']==0:
                         print("Cannot sell unevenly.")
                         raise ValueError
 
-                if street["hotel"]==1 and houses<4:
+                if street['hotel']==1 and houses<4:
                     print("Not enough houses available to replace the hotel.")
                     raise ValueError
 
@@ -658,19 +658,19 @@ def sell(player):
 
     else:
 
-        for street in player["streets"]:
-            if street["sn"]==sn:
-                if street["hotel"]==1:
-                    street["house"]=4
-                    street["hotel"]=0
+        for street in player['streets']:
+            if street['sn']==sn:
+                if street['hotel']==1:
+                    street['house']=4
+                    street['hotel']=0
                     houses-=4
                     hotels+=1
 
                 else:
-                    street["house"]-=1
+                    street['house']-=1
                     print("sold")
                     houses+=1
-                player["money"]+=(street["hprice"]//2)
+                player['money']+=(street['hprice']//2)
                 break
 
 
@@ -680,8 +680,8 @@ def jail_state(player):
     #Rolls doubles to get out of jail free.
     #Or can stay in jail.
 
-    if player["in_jail"]>0:
-        print(player["name"],"has stayed in jail for total",player["in_jail"],"turns")
+    if player['in_jail']>0:
+        print(player['name'],"has stayed in jail for total",player['in_jail'],"turns")
     while True:
         try:
             option=input("To Use get out of jail free card-g,To Pay 50-p, To Roll doubles-r ,To Stay in jail -j ").strip().lower()
@@ -691,11 +691,11 @@ def jail_state(player):
             break
     match option:
         case "g":
-            if player["getout"]>0:
+            if player['getout']>0:
                 print("Used a Get out of Jail Free card.")
-                player["getout"]-=1
-                player["lock"]=False
-                player["in_jail"]=0
+                player['getout']-=1
+                player['lock']=False
+                player['in_jail']=0
                 check=False
                 for card in chance_cards:
                     if card=="Get out of Jail Free":
@@ -710,55 +710,55 @@ def jail_state(player):
 
             else:
                 print("You don't have a Get out of Jail Free card. Hence stay in jail.")
-                player["in_jail"]+=1
+                player['in_jail']+=1
         case "p":
-            if player["money"]>50:
+            if player['money']>50:
                 print("You have paid 50 to get out of jail")
-                player["money"]-=50
-                player["lock"]=False
-                player["in_jail"]=0
+                player['money']-=50
+                player['lock']=False
+                player['in_jail']=0
                 return 1
             else:
                 print("You don't have enough money. Hence stay in jail.")
-                player["in_jail"]+=1
+                player['in_jail']+=1
         case "r":
             rolls=roll()
             print(rolls[0],"and",rolls[1])
             if rolls[0]==rolls[1]:
                 print("Rolled a double, get out of jail.")
-                player["lock"]=False
-                player["in_jail"]=0
+                player['lock']=False
+                player['in_jail']=0
                 return 1
             else:
                 print("Didn't roll a double, stay in jail.")
-                player["in_jail"]+=1
+                player['in_jail']+=1
 
         case _:
             print("Staying in jail.")
-            player["in_jail"]+=1
+            player['in_jail']+=1
 
-    if player["in_jail"]==3 :
-        player["in_jail"]=0
+    if player['in_jail']==3 :
+        player['in_jail']=0
         print("You have stayed in jail for three turns, must pay 50")
         state=False
-        if player["money"]<=50:
+        if player['money']<=50:
             state=bankruptcy(player,50,1)
-        player["money"]-=50
+        player['money']-=50
         if state==True:
-            print("You are bankrupt,",player["name"])
-            player["money"]=0
+            print("You are bankrupt,",player['name'])
+            player['money']=0
             players.remove(player)
         else:
-            player["lock"]=False
+            player['lock']=False
             return 1
     return 0
 
 
 def handle_street(player,pos):
     for street in streets:
-        if street["sn"]==pos:
-            print("You landed on",street["name"])
-            if street["o"]=="none":
+        if street['sn']==pos:
+            print("You landed on",street['name'])
+            if street['o']=="none":
                 view_property(street,1)
                 while True:
                     try:
@@ -768,41 +768,41 @@ def handle_street(player,pos):
                     else:
                         break
                 if choice=="y":
-                    if player["money"]>street["price"]:
-                        buy_property(player,street,street["price"],1)
+                    if player['money']>street['price']:
+                        buy_property(player,street,street['price'],1)
                     else:
                         print("You don't have enough money, street is being auctioned.")
                         auction(player,street,1)
                 else:
                     print("Street is being auctioned.")
                     auction(player,street,1)
-            elif street["o"]==player["name"]:
+            elif street['o']==player['name']:
                 print("You own this property")
             else:
                 for other in players:
-                    if other["name"]==street["o"]:
-                        if street["m"]==True:
+                    if other['name']==street['o']:
+                        if street['m']==True:
                             print("This property is mortgaged, no rent can be collected")
                         else:
-                            print(other["name"],"owns this street. Pay them rent.")
+                            print(other['name'],"owns this street. Pay them rent.")
                             count=0
-                            for prop in other["streets"]:
-                                if prop["set"]==street["set"]:
+                            for prop in other['streets']:
+                                if prop['set']==street['set']:
                                     count+=1
-                            if count==3 and street["house"]==0 and street["hotel"]==0:
-                                rent(player,other,street["rent"]*2)
-                            elif street["house"]==1:
-                                rent(player,other,street["r1"])
-                            elif street["house"]==2:
-                                rent(player,other,street["r2"])
-                            elif street["house"]==3:
-                                rent(player,other,street["r3"])
-                            elif street["house"]==4:
-                                rent(player,other,street["r4"])
-                            elif street["hotel"]==1:
-                                rent(player,other,street["r5"])
+                            if count==3 and street['house']==0 and street['hotel']==0:
+                                rent(player,other,street['rent']*2)
+                            elif street['house']==1:
+                                rent(player,other,street['r1'])
+                            elif street['house']==2:
+                                rent(player,other,street['r2'])
+                            elif street['house']==3:
+                                rent(player,other,street['r3'])
+                            elif street['house']==4:
+                                rent(player,other,street['r4'])
+                            elif street['hotel']==1:
+                                rent(player,other,street['r5'])
                             else:
-                                rent(player,other,street["rent"])
+                                rent(player,other,street['rent'])
                         break
             break
 
@@ -810,9 +810,9 @@ def handle_street(player,pos):
 
 def handle_railroad(player,pos):
     for railroad in railroads:
-        if railroad["sn"]==pos:
-            print("You landed on",railroad["name"])
-            if railroad["o"]=="none":
+        if railroad['sn']==pos:
+            print("You landed on",railroad['name'])
+            if railroad['o']=="none":
                 view_property(railroad,2)
                 while True:
                     try:
@@ -822,41 +822,41 @@ def handle_railroad(player,pos):
                     else:
                         break
                 if choice=="y":
-                    if player["money"]>railroad["price"]:
-                        buy_property(player,railroad,railroad["price"],2)
+                    if player['money']>railroad['price']:
+                        buy_property(player,railroad,railroad['price'],2)
                     else:
                         print("You don't have enough money, railroad is being auctioned")
                         auction(player,railroad,2)
                 else:
                     print("Railroad is being auctioned")
                     auction(player,railroad,2)
-            elif railroad["o"]==player["name"]:
+            elif railroad['o']==player['name']:
                 print("You own this property")
             else:
                 for other in players:
-                    if other["name"]==railroad["o"]:
-                        if railroad["m"]==True:
+                    if other['name']==railroad['o']:
+                        if railroad['m']==True:
                             print("This property is mortgaged, no rent can be collected")
                         else:
-                            print(other["name"],"owns this railroad. Pay them rent.")
-                            count=len(other["railroads"])
+                            print(other['name'],"owns this railroad. Pay them rent.")
+                            count=len(other['railroads'])
                             if count==1:
-                                rent(player,other,railroad["r1"])
+                                rent(player,other,railroad['r1'])
                             elif count==2:
-                                rent(player,other,railroad["r2"])
+                                rent(player,other,railroad['r2'])
                             elif count==3:
-                                rent(player,other,railroad["r3"])
+                                rent(player,other,railroad['r3'])
                             else:
-                                rent(player,other,railroad["r4"])
+                                rent(player,other,railroad['r4'])
                         break
             break
 
 
 def handle_utility(player,pos,throw):
     for utility in utilities:
-        if utility["sn"]==pos:
-            print("You landed on",utility["name"])
-            if utility["o"]=="none":
+        if utility['sn']==pos:
+            print("You landed on",utility['name'])
+            if utility['o']=="none":
                 view_property(utility,3)
                 while True:
                     try:
@@ -866,24 +866,24 @@ def handle_utility(player,pos,throw):
                     else:
                         break
                 if choice=="y":
-                    if player["money"]>utility["price"]:
-                        buy_property(player,utility,utility["price"],3)
+                    if player['money']>utility['price']:
+                        buy_property(player,utility,utility['price'],3)
                     else:
                         print("You don't have enough money, utility is being auctioned")
                         auction(player,utility,3)
                 else:
                     print("Utility is being auctioned")
                     auction(player,utility,3)
-            elif utility["o"]==player["name"]:
+            elif utility['o']==player['name']:
                 print("You own this property")
             else:
                 for other in players:
-                    if other["name"]==utility["o"]:
-                        if utility["m"]==True:
+                    if other['name']==utility['o']:
+                        if utility['m']==True:
                             print("This property is mortgaged, no rent can be collected")
                         else:
-                            print(other["name"],"owns this utility. Pay them rent.")
-                            count=len(other["utilities"])
+                            print(other['name'],"owns this utility. Pay them rent.")
+                            count=len(other['utilities'])
                             if count==1:
                                 rent(player,other,4*throw)
                             else:
@@ -895,32 +895,32 @@ def handle_utility(player,pos,throw):
 def handle_tax(player,pos):
 
     for tax in taxes:
-        if tax["sn"]==pos:
-            print(tax["name"],"! Pay",tax["price"])
+        if tax['sn']==pos:
+            print(tax['name'],"! Pay",tax['price'])
             state=False
-            if player["money"]<=tax["price"]:
-                state=bankruptcy(player,tax["price"],1)
-            player["money"]-=tax["price"]
+            if player['money']<=tax['price']:
+                state=bankruptcy(player,tax['price'],1)
+            player['money']-=tax['price']
             if state==True:
-                player["money"]=0
-                print("You are bankrupt,",player["name"])
+                player['money']=0
+                print("You are bankrupt,",player['name'])
                 players.remove(player)
             break
 
 
 def handle_others(player,pos):
     if pos==30:
-        print("Go to Jail,",player["name"])
-        player["sn"]=10
-        player["x"]=151.5
-        player["y"]=36
-        player["lock"]=True
+        print("Go to Jail,",player['name'])
+        player['sn']=10
+        player['x']=151.5
+        player['y']=36
+        player['lock']=True
     elif pos==10:
-        print("You are visiting Jail,",player["name"])
+        print("You are visiting Jail,",player['name'])
     elif pos==20:
         print("Free Parking!")
     else:
-        print("You are on GO,",player["name"],". Collected 200")
+        print("You are on GO,",player['name'],". Collected 200")
 
 
 def handle_chance(player,throw):
@@ -931,38 +931,38 @@ def handle_chance(player,throw):
 
     match r:
         case "Get out of Jail Free":
-            player["getout"]+=1
+            player['getout']+=1
             chance_cards.remove("Get out of Jail Free")
         case "Go to Jail":
 
-            player["lock"]=True
-            player["sn"]=10
-            player["x"]=151.5
-            player["y"]=36
+            player['lock']=True
+            player['sn']=10
+            player['x']=151.5
+            player['y']=36
         case "Redo landscapings: 50 for house, 100 for hotel":
             amt=0
             state=False
-            for street in player["streets"]:
-                amt+=50*street["house"]
-                amt+=100*street["hotel"]
+            for street in player['streets']:
+                amt+=50*street['house']
+                amt+=100*street['hotel']
             print("You owe the bank",amt)
-            if player["money"]<=amt:
+            if player['money']<=amt:
                 state=bankruptcy(player,amt,1)
-            player["money"]-=amt
+            player['money']-=amt
             if state==True:
-                print("You are bankrupt,",player["name"])
-                player["money"]=0
+                print("You are bankrupt,",player['name'])
+                player['money']=0
                 players.remove(player)
         case "Receive 50 from bank":
-            player["money"]+=50
+            player['money']+=50
         case "Pay 50 to each player":
             for other in players:
-                if player["name"]==other["name"]:
+                if player['name']==other['name']:
                     continue
                 rent(player,other,50)
         case "Move to Illinois Avenue":
-            if player["sn"]>=24:
-                player["money"]+=200
+            if player['sn']>=24:
+                player['money']+=200
                 print("You passed GO, collect 200")
             player.update({"sn":24,"x":110.5,"y":136.5})
             handle_street(player,24)
@@ -971,35 +971,35 @@ def handle_chance(player,throw):
             handle_street(player,39)
         case "Advance to Go, collect 200":
             player.update({"sn":0,"x":52.5,"y":36})
-            player["money"]+=200
+            player['money']+=200
         case "Advance to nearest railroad":
-            if player["sn"]==7:
+            if player['sn']==7:
                 player.update({"sn":15,"x":153,"y":85.5})
                 handle_railroad(player,15)
-            elif player["sn"]==22:
+            elif player['sn']==22:
                 player.update({"sn":25,"x":101,"y":136.5})
                 handle_railroad(player,25)
             else:
                 player.update({"sn":5,"x":102.5,"y":35})
                 print("You passed GO! Collect 200")
-                player["money"]+=200
+                player['money']+=200
                 handle_railroad(player,5)
         case "Advance to nearest utility":
-            if player["sn"]==7:
+            if player['sn']==7:
                 player.update({"sn":12,"x":153,"y":57})
                 handle_utility(player,12,throw)
-            elif player["sn"]==22:
+            elif player['sn']==22:
                 player.update({"sn":28,"x":72.5,"y":136.5})
                 handle_utility(player,28,throw)
             else:
                 player.update({"sn":12,"x":153,"y":57})
                 print("You passed GO! Collect 200")
-                player["money"]+=200
+                player['money']+=200
                 handle_utility(player,12,throw)
         case "Take a trip to Reading Railroad":
             player.update({"sn":5,"x":102.5,"y":35})
             print("You passed GO! Collect 200")
-            player["money"]+=200
+            player['money']+=200
             handle_railroad(player,5)
 
 
@@ -1010,88 +1010,88 @@ def handle_cc(player):
    match r:
 
        case "Get out of Jail Free":
-           player["getout"]+=1
+           player['getout']+=1
            cc_cards.remove("Get out of Jail Free")
        case "Go to Jail":
            player.update({"lock":True,"sn":10,"x":151.5,"y":36})
-           player["lock"]=True
-           player["sn"]=10
-           player["x"]=151.5
-           player["y"]=36
+           player['lock']=True
+           player['sn']=10
+           player['x']=151.5
+           player['y']=36
        case "Redo landscapings: 40 for house, 115 for hotel":
            state=False
            amt=0
-           for street in player["streets"]:
-                amt+=40*street["house"]
-                amt+=115*street["hotel"]
+           for street in player['streets']:
+                amt+=40*street['house']
+                amt+=115*street['hotel']
            print("You owe the bank",amt)
-           if player["money"]<=amt:
+           if player['money']<=amt:
                 state=bankruptcy(player,amt,1)
-           player["money"]-=amt
+           player['money']-=amt
            if state==True:
-                print("You are bankrupt,",player["name"])
-                player["money"]=0
+                print("You are bankrupt,",player['name'])
+                player['money']=0
                 players.remove(player)
 
        case "Bank error, collect 200":
-           player["money"]+=200
+           player['money']+=200
        case "Hospital fees- pay 50":
            state=False
-           if player["money"]<=50:
+           if player['money']<=50:
                state=bankruptcy(player,50,1)
-           player["money"]-=50
+           player['money']-=50
            if state==True:
-               print("You are bankrupt,",player["name"])
-               player["money"]=0
+               print("You are bankrupt,",player['name'])
+               player['money']=0
                players.remove(player)
        case "Birthday: Receive 50 from each player":
            for other in players:
-               if player["name"]==other["name"]:
+               if player['name']==other['name']:
                    continue
                rent(other,player,50)
        case "Advance to Go, collect 200":
            player.update({"sn":0,"x":52.5,"y":36})
-           player["sn"]=0
-           player["x"]=52.5
-           player["y"]=36
-           player["money"]+=200
+           player['sn']=0
+           player['x']=52.5
+           player['y']=36
+           player['money']+=200
 
 
 def buy_property(player,property,price,type):
-    player["money"]-=price
-    property["o"]=player["name"]
+    player['money']-=price
+    property['o']=player['name']
     if type==1:
-        player["streets"].append(property)
+        player['streets'].append(property)
     elif type==2:
-        player["railroads"].append(property)
+        player['railroads'].append(property)
     else:
-        player["utilities"].append(property)
-    print(player["name"],"has bought",property["name"],"for",price)
+        player['utilities'].append(property)
+    print(player['name'],"has bought",property['name'],"for",price)
 
 
 def rent(player,other,amt):
-    print(player["name"],"owes",other["name"],amt)
+    print(player['name'],"owes",other['name'],amt)
     state=False
-    other["money"]+=amt
-    if player["money"]<=amt:
+    other['money']+=amt
+    if player['money']<=amt:
         state=bankruptcy(player,amt,2)
-    player["money"]-=amt
+    player['money']-=amt
 
-    print(player["name"],"paid",other["name"],amt)
+    print(player['name'],"paid",other['name'],amt)
     if state==True:
-        player["money"]=0
-        print("You are bankrupt,",player["name"])
+        player['money']=0
+        print("You are bankrupt,",player['name'])
         players.remove(player)
 
 
 
 def auction(player,property,type):
-    bid=int(property["price"]/2)
+    bid=int(property['price']/2)
     print("Starting bid must be greater than",bid)
     participants=[]
     for p in players:
         participants.append(p)
-    if property["m"]==True:
+    if property['m']==True:
         participants.remove(player)
     winner=""
     while True:
@@ -1100,10 +1100,10 @@ def auction(player,property,type):
 
             if p not in participants :
                 continue
-            print("Current bidder:",p["name"])
+            print("Current bidder:",p['name'])
             print("Current bid=",bid)
-            if p["name"]==winner:
-                print(p["name"],"doesn't have to bid")
+            if p['name']==winner:
+                print(p['name'],"doesn't have to bid")
                 continue
             while True:
                 try:
@@ -1115,45 +1115,45 @@ def auction(player,property,type):
             if choice.isdigit():
                 pbid=int(choice)
                 if pbid>bid:
-                    if pbid>=p["money"]:
-                        print("Insufficient funds,",p["name"],"exits")
+                    if pbid>=p['money']:
+                        print("Insufficient funds,",p['name'],"exits")
                         participants.remove(p)
                     else:
                         bid=pbid
-                        winner=p["name"]
+                        winner=p['name']
                 else:
-                    print("Bid less than current bid,",p["name"],"exits")
+                    print("Bid less than current bid,",p['name'],"exits")
                     participants.remove(p)
             elif choice=="s":
-                print(p["name"],"skips bidding")
+                print(p['name'],"skips bidding")
                 skip_count+=1
 
             else:
-                print(p["name"],"exits")
+                print(p['name'],"exits")
                 participants.remove(p)
 
-        if skip_count==len(participants) and bid==int(property["price"]/2):
-            print("All players skipped, no one buys",property["name"])
+        if skip_count==len(participants) and bid==int(property['price']/2):
+            print("All players skipped, no one buys",property['name'])
         elif (skip_count==len(participants)-1 or len(participants)==1)and bid>10:
             for m in participants:
-                if m["name"]==winner:
+                if m['name']==winner:
                     print(winner,"wins the bid at",bid)
                     buy_property(m,property,bid,type)
                     break
-                if property["m"]==True:
+                if property['m']==True:
                     unmortgage_new(m,property)
         elif len(participants)==0:
-            print("All players exited, no one buys",property["name"])
+            print("All players exited, no one buys",property['name'])
         else:
             continue
         break
 
 
 def bankruptcy(player,amt,code):
-    while player["money"]<amt :
+    while player['money']<amt :
         print("Money owed exceeds the money you currently have. Try raising more money.")
         view(player)
-        if player["getout"]==0 and len(player["streets"])==0 and len(player["utilities"])==0 and len(player["railroads"])==0:
+        if player['getout']==0 and len(player['streets'])==0 and len(player['utilities'])==0 and len(player['railroads'])==0:
             return True
         while True:
             try:
@@ -1164,8 +1164,8 @@ def bankruptcy(player,amt,code):
                 break
         match choice:
             case "g":
-                player["getout"]-=1
-                player["money"]+=50
+                player['getout']-=1
+                player['money']+=50
                 check=False
                 for card in chance_cards:
                     if card=="Get out of Jail Free":
@@ -1183,45 +1183,45 @@ def bankruptcy(player,amt,code):
             case _:
                 print("Invalid choice")
         check=False
-        for street in player["streets"]:
-            if street["m"]==False:
+        for street in player['streets']:
+            if street['m']==False:
                 check=True
-        for railroad in player["railroads"]:
-            if railroad["m"]==False:
+        for railroad in player['railroads']:
+            if railroad['m']==False:
                 check=True
-        for utility in player["utilities"]:
-            if utility["m"]==False:
+        for utility in player['utilities']:
+            if utility['m']==False:
                 check=True
-        if amt>player["money"] and (check==True or player["getout"]>0):
+        if amt>player['money'] and (check==True or player['getout']>0):
             continue
-        if player["money"]>amt:
+        if player['money']>amt:
             return False
-        if amt>player["money"] and check==False and player["getout"]==0:
+        if amt>player['money'] and check==False and player['getout']==0:
             if code==1:
-                print(player["name"],"is bankrupt owing the bank, hence all properties being put up for auction")
-                for s in player["streets"]:
+                print(player['name'],"is bankrupt owing the bank, hence all properties being put up for auction")
+                for s in player['streets']:
 
                     auction(player,s,1)
-                for r in player["railroads"]:
+                for r in player['railroads']:
 
                     auction(player,r,2)
-                for u in player["utilities"]:
+                for u in player['utilities']:
 
                     auction(player,u,3)
             else:
                 renter={}
                 for other in players:
                     check=False
-                    for street in other["streets"]:
-                        if street["sn"]==player["sn"]:
+                    for street in other['streets']:
+                        if street['sn']==player['sn']:
                             renter=other
                             check=True
-                    for railroad in other["railroads"]:
-                        if railroad["sn"]==player["sn"]:
+                    for railroad in other['railroads']:
+                        if railroad['sn']==player['sn']:
                             renter=other
                             check=True
-                    for utility in other["utilities"]:
-                        if utility["sn"]==player["sn"]:
+                    for utility in other['utilities']:
+                        if utility['sn']==player['sn']:
                             renter=other
                             check=True
                     if check==True:
@@ -1229,33 +1229,33 @@ def bankruptcy(player,amt,code):
                 mstreet=[]
                 mrail=[]
                 mutil=[]
-                for street in player["streets"]:
-                    street["o"]=renter["name"]
+                for street in player['streets']:
+                    street['o']=renter['name']
 
-                    renter["streets"].append(street)
+                    renter['streets'].append(street)
                     mstreet.append(street)
                     unmortgage_new(renter,street)
-                for railroad in player["railroads"]:
-                    railroad["o"]=renter["name"]
+                for railroad in player['railroads']:
+                    railroad['o']=renter['name']
 
-                    renter["railroads"].append(railroad)
+                    renter['railroads'].append(railroad)
                     mrail.append(railroad)
                     unmortgage_new(renter,railroad)
-                for utility in player["utilities"]:
-                    utility["o"]=renter["name"]
+                for utility in player['utilities']:
+                    utility['o']=renter['name']
 
-                    renter["utilities"].append(utility)
+                    renter['utilities'].append(utility)
 
                     unmortgage_new(renter,utility)
                     mutil.append(utility)
                 for s in mstreet:
-                    player["streets"].remove(s)
+                    player['streets'].remove(s)
 
                 for r in mrail:
-                    player["railroads"].remove(r)
+                    player['railroads'].remove(r)
 
                 for u in mutil:
-                    player["utilities"].remove(u)
+                    player['utilities'].remove(u)
 
                 return True
             break
@@ -1267,51 +1267,51 @@ def set_pdf():
     pdf.set_font("Helvetica", size=16)
     pdf.image("monopoly.jpg", x=Align.C,y=30, w=120)
     for player in players:
-        pdf.set_text_color(player["a"],player["b"], player["c"])
-        pdf.set_xy(player["x"],player["y"])
-        pdf.cell(w=0,h=10,text=player["token"],align="L")
+        pdf.set_text_color(player['a'],player['b'], player['c'])
+        pdf.set_xy(player['x'],player['y'])
+        pdf.cell(w=0,h=10,text=player['token'],align="L")
 
     pdf.set_font("Helvetica",size=10)
     for street in streets:
         info=get_info(street)
         pdf.set_xy(info[0],info[1])
         pdf.set_text_color(0,255,0)
-        pdf.cell(w=0,h=10,text=info[2]*street["house"],align="L")
+        pdf.cell(w=0,h=10,text=info[2]*street['house'],align="L")
         pdf.set_xy(info[0],info[1])
         pdf.set_text_color(255,0,0)
-        pdf.cell(w=0,h=10,text=info[2]*street["hotel"],align="L")
+        pdf.cell(w=0,h=10,text=info[2]*street['hotel'],align="L")
 
     pdf.output("monopoly.pdf")
 
 def get_info(street):
-    if 0<street["sn"]<10:
-        return(coords[street["sn"]][0],40,"v")
-    elif 10<street["sn"]<20:
-        return(146.5,coords[street["sn"]][1],"<")
-    elif 20<street["sn"]<30:
-        return(coords[street["sn"]][0],130,"^")
+    if 0<street['sn']<10:
+        return(coords[street['sn']][0],40,"v")
+    elif 10<street['sn']<20:
+        return(146.5,coords[street['sn']][1],"<")
+    elif 20<street['sn']<30:
+        return(coords[street['sn']][0],130,"^")
     else:
-        return(58.5,coords[street["sn"]][1],">")
+        return(58.5,coords[street['sn']][1],">")
 
 
 def view(player):
-    print("Name:",player["name"])
-    print("Money:",player["money"])
-    print("Get out of Jail Free Cards:",player["getout"])
-    if len(player["streets"]) !=0:
+    print("Name:",player['name'])
+    print("Money:",player['money'])
+    print("Get out of Jail Free Cards:",player['getout'])
+    if len(player['streets']) !=0:
         print("Streets:")
-        print(tabulate(player["streets"],headers={"sn":"Serial","name":"Name","set":"Set","price":"Price","rent":"Rent","r1":"1house","r2":"2house",
+        print(tabulate(player['streets'],headers={"sn":"Serial","name":"Name","set":"Set","price":"Price","rent":"Rent","r1":"1house","r2":"2house",
                                                   "r3":"3house","r4":"4house","r5":"Hotel rent","hprice":"House cost","house":"Houses",
                                                   "hotel":"Hotels ","o":"Owner","m":"Mortgage"},tablefmt="grid"))
 
-    if len(player["railroads"])!=0:
+    if len(player['railroads'])!=0:
         print("Railroads:")
-        print(tabulate(player["railroads"],headers={"sn":"Serial","name":"Name","price":"Price","r1":"Rent-1 owned","r2":"Rent-2 owned","r3":"Rent-3 owned","r4":"Rent-4 owned",
+        print(tabulate(player['railroads'],headers={"sn":"Serial","name":"Name","price":"Price","r1":"Rent-1 owned","r2":"Rent-2 owned","r3":"Rent-3 owned","r4":"Rent-4 owned",
                                                     "o":"Owner","m":"Mortgage"},tablefmt="grid"))
 
-    if len(player["utilities"])!=0:
+    if len(player['utilities'])!=0:
         print("Utilities:")
-        print(tabulate(player["utilities"],headers={"sn":"Serial","name":"Name","price":"Price","r1":"Rent-1 owned","r2":"Rent-2 owned","o":"Owner","m":"Mortgage"},tablefmt="grid"))
+        print(tabulate(player['utilities'],headers={"sn":"Serial","name":"Name","price":"Price","r1":"Rent-1 owned","r2":"Rent-2 owned","o":"Owner","m":"Mortgage"},tablefmt="grid"))
 
 def view_property(property,code):
     plist=[property]
@@ -1339,9 +1339,9 @@ def check_exit():
         if len(players)==1:
             check=True
             break
-        print(player["name"])
+        print(player['name'])
         try:
-            choice=input("Do you want to exit? y or n, press any other letter to skip").lower()
+            choice=input("Do you want to exit? y or n, press any other letter to skip:").lower()
         except (KeyboardInterrupt,EOFError):
             count_yes+=1
         else:
@@ -1358,28 +1358,28 @@ def check_exit():
         view(red)
 
         for player in players:
-            for street in player["streets"]:
-                if street["m"]==True:
-                    player["money"]+=int(street["price"]/2)
+            for street in player['streets']:
+                if street['m']==True:
+                    player['money']+=int(street['price']/2)
                 else:
-                    player["money"]+=street["price"]
-                player["money"]+=street["hprice"]*(street["house"]+5*street["hotel"])
-            for railroad in player["railroads"]:
-                if railroad["m"]==True:
-                    player["money"]+=int(railroad["price"]/2)
+                    player['money']+=street['price']
+                player['money']+=street['hprice']*(street['house']+5*street['hotel'])
+            for railroad in player['railroads']:
+                if railroad['m']==True:
+                    player['money']+=int(railroad['price']/2)
                 else:
-                    player["money"]+=railroad["price"]
-            for utility in player["utilities"]:
-                if utility["m"]==True:
-                    player["money"]+=int(utility["price"]/2)
+                    player['money']+=railroad['price']
+            for utility in player['utilities']:
+                if utility['m']==True:
+                    player['money']+=int(utility['price']/2)
                 else:
-                    player["money"]+=utility["price"]
-        amt=[blue["money"],green["money"],yellow["money"],red["money"]]
+                    player['money']+=utility['price']
+        amt=[blue['money'],green['money'],yellow['money'],red['money']]
         winamt=max(amt)
         print("After revaluation:")
         for player in players:
-            if player["money"]==winamt:
-                print("Winner:",player["name"])
+            if player['money']==winamt:
+                print("Winner:",player['name'])
                 break
         sys.exit()
 
