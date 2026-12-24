@@ -3,8 +3,9 @@
 #### Description:
 An implementation of the game, Monopoly, in Python.
 
-For getting the board image, please look up the monopoly board image from wb.gov.in and save the image as monopoly.jpg, if not present in the folder already.
-**<ins>Requirements:</ins>** You must install fpdf2 and tabulate, as given in requirements.txt of this project.
+The board image is available in the repository (monopoly.jpg)
+
+**<ins>Requirements:</ins>** You must install fpdf2 and tabulate, as given in requirements.txt of this project. Install them using python3 -r requirements.txt.
 
 **<ins>A quick description of the game:</ins>** Monopoly is a classic trading game, in which the goal is to win the game by being the last one not bankrupt. Players move around the board, buy properties if they wish to, collect rent from other players landing on their properties, upgrade their properties by means of houses and hotels to collect more rent, mortgage and unmortgage their properties as and when required and trade properties and money with each other.
 
